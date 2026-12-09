@@ -790,7 +790,7 @@ const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
  const step=t=>{const p=Math.min(1,(t-t0)/1500);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step);co.unobserve(el)}),{threshold:.5});
 document.querySelectorAll('.count').forEach(el=>co.observe(el));
 document.getElementById('yr').textContent=new Date().getFullYear();
-function logoFallback(i){if(i.dataset.f){i.remove();return}i.dataset.f=1;if(i.src.indexOf('digitalmarketerschicago.com')<0){i.src='https://digitalmarketerschicago.com/wp-content/uploads/2025/04/header-logo-1.png';return}var w=document.createElement('span');w.className='wm';w.innerHTML='<i>DM</i><span>DIGITAL<br>MARKETERS<br>CHICAGO</span>';i.replaceWith(w)}
+function logoFallback(i){if(i.src.indexOf('digitalmarketerschicago.com')<0){i.src='https://digitalmarketerschicago.com/wp-content/uploads/2025/04/header-logo-1.png';return}var w=document.createElement('span');w.className='wm';w.innerHTML='<i>DM</i><span>DIGITAL<br>MARKETERS<br>CHICAGO</span>';i.replaceWith(w)}
 </script>
 </body>
 </html>

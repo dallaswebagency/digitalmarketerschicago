@@ -155,14 +155,20 @@ form.sent .sent-msg{display:block}
 .services .cta .or a{color:#fff;font-weight:700;border-bottom:2px solid var(--red)}
 
 /* logos */
-.logos{background:var(--stone);padding:70px 0}
-.logos p{text-align:center;font-weight:700;font-size:20px;margin-bottom:34px;letter-spacing:-.01em}
-.marquee{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.track{display:flex;gap:70px;width:max-content;animation:scroll 60s linear infinite;align-items:center}
-.marquee:hover .track{animation-play-state:paused}
-.track img{height:56px;width:auto;max-width:180px;object-fit:contain;mix-blend-mode:multiply;filter:grayscale(1);opacity:.75;transition:opacity .2s,filter .2s}
-.track img:hover{filter:none;opacity:1}
-@keyframes scroll{to{transform:translateX(-50%)}}
+.logos{background:var(--ink);color:#fff;padding:90px 0 100px;overflow:hidden}
+.logos .lhead{text-align:center;margin-bottom:52px;padding:0 24px}
+.logos .lhead p{font-family:"PT Serif",serif;font-size:clamp(26px,3vw,40px);line-height:1.2;margin:0}
+.logos .lhead small{display:block;margin-top:12px;font-size:17px;color:rgba(255,255,255,.65)}
+.mrow{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.mrow + .mrow{margin-top:20px}
+.track{display:flex;gap:20px;width:max-content;animation:scroll 70s linear infinite}
+.mrow.rev .track{animation-direction:reverse;animation-duration:80s}
+.mrow:hover .track{animation-play-state:paused}
+.lt{width:230px;height:104px;flex:none;background:#fff;border-radius:10px;display:grid;place-items:center;padding:16px 22px;border-bottom:4px solid transparent;transition:border-color .25s,transform .25s}
+.lt:hover{border-color:var(--red);transform:translateY(-4px)}
+.lt img{max-width:100%;max-height:100%;object-fit:contain;filter:grayscale(1);opacity:.8;transition:filter .25s,opacity .25s}
+.lt:hover img{filter:none;opacity:1}
+@keyframes scroll{to{transform:translateX(calc(-50% - 10px))}}
 
 /* partner */
 .partner{background:var(--ink);color:#fff;padding:120px 0;overflow:hidden}
@@ -519,8 +525,8 @@ footer ul a:hover{color:#fff;padding-left:6px}
 </section>
 
 <section class="logos" aria-label="Clients">
-  <p>Chicago businesses that trust us with their marketing</p>
-  <div class="marquee"><div class="track" id="track">
+  <div class="lhead"><p>Chicago businesses that trust us with their marketing</p></div>
+  <div class="mrow"><div class="track" id="track">
     <img src="https://digitalmarketerschicago.com/wp-content/uploads/2025/07/Screenshot-2025-07-15-at-13-57-58-Chicago-Luxury-Realty-Compass.png" alt="Chicago Luxury Realty">
     <img src="https://digitalmarketerschicago.com/wp-content/uploads/2025/07/logo-2.png" alt="Client logo">
     <img src="https://digitalmarketerschicago.com/wp-content/uploads/2025/07/WEB-LOGO-2017.png" alt="Client logo">
@@ -537,6 +543,8 @@ footer ul a:hover{color:#fff;padding-left:6px}
     <img src="https://digitalmarketerschicago.com/wp-content/uploads/2025/07/Deerfield_logo.png" alt="Deerfield">
     <img src="https://digitalmarketerschicago.com/wp-content/uploads/2025/07/logo-1.png" alt="Client logo">
   </div></div>
+  <div class="mrow rev"><div class="track" id="track2"></div></div>
+
 </section>
 
 <section class="partner">
@@ -747,7 +755,7 @@ const onScroll=()=>hdr.classList.toggle('solid',window.scrollY>40);
 onScroll();addEventListener('scroll',onScroll,{passive:true});
 document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')==='true'?'false':'true')));
 function sendForm(f){f.classList.add('sent');return false}
-const tr=document.getElementById('track');tr.innerHTML+=tr.innerHTML;
+(function(){const t1=document.getElementById('track'),t2=document.getElementById('track2');const imgs=[...t1.querySelectorAll('img')];t1.innerHTML='';const h=Math.ceil(imgs.length/2);const tile=i=>{const d=document.createElement('div');d.className='lt';d.appendChild(i);return d};imgs.forEach((i,n)=>(n<h?t1:t2).appendChild(tile(i)));[t1,t2].forEach(t=>{t.innerHTML+=t.innerHTML})})();
 const reviews=[
 ["Kory Helfman","I have been working with Arthur and his team for years! He is the ultimate professional. Since signing on with his company we have experienced double digit growth each year!"],
 ["Kevin Yen","Arthur and his team have performed far beyond my expectations. I value his attention to detail and impeccable client service skills. His approach involves you, the client, at every important stage of the campaign. Looking forward to more years with him."],

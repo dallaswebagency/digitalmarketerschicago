@@ -229,13 +229,22 @@ form.sent .sent-msg{display:block}
 
 /* why */
 .why{background:var(--stone);padding:120px 0}
-.why .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px;align-items:start}
-.why .side{position:sticky;top:120px}
-.why .side h2{margin-bottom:22px}
-.why-list{display:grid;grid-template-columns:1fr 1fr;gap:44px 48px}
-.why-list div{border-left:5px solid var(--red);padding-left:22px}
-.why-list h3{font-size:22px;font-weight:800;letter-spacing:-.02em;margin-bottom:8px;line-height:1.15}
-.why-list p{font-size:17.5px;color:var(--grey);line-height:1.55}
+.why .wrap{display:block}
+.why .pledge{background:var(--red);color:#fff;border-radius:6px;padding:64px 60px;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;position:relative;overflow:hidden}
+.why .pledge::after{content:"";position:absolute;left:-110px;bottom:-150px;width:340px;height:340px;border-radius:50%;border:50px solid rgba(0,0,0,.14)}
+.why .pledge h2{position:relative;z-index:1;color:#fff}
+.why .pledge p{position:relative;z-index:1;font-family:"PT Serif",serif;font-size:clamp(20px,1.9vw,25px);line-height:1.5}
+.why-list{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px;background:#fff;border-radius:6px;overflow:hidden}
+.why-list .it{padding:40px 36px 38px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .25s}
+.why-list .it:nth-child(3n){border-right:0}
+.why-list .it:nth-child(n+4){border-bottom:0}
+.why-list .it:hover{background:var(--black);color:#fff}
+.why-list .it:hover p{color:rgba(255,255,255,.78)}
+.why-list .ico{width:60px;height:60px;border-radius:14px;background:var(--stone);color:var(--red);display:grid;place-items:center;margin-bottom:26px;transition:background .25s,color .25s}
+.why-list .it:hover .ico{background:var(--red);color:#fff}
+.why-list .ico svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.why-list h3{font-size:24px;font-weight:800;letter-spacing:-.025em;margin-bottom:10px;line-height:1.15}
+.why-list p{font-size:17.5px;color:var(--grey);line-height:1.55;transition:color .25s}
 
 /* audit */
 .audit{background:var(--black);color:#fff;padding:90px 0}
@@ -342,7 +351,6 @@ footer ul a:hover{color:#fff;padding-left:6px}
   .services .side,.why .side,.faq .side{position:static}
   .stat-row{grid-template-columns:1fr;gap:44px}
   .story-grid{grid-template-columns:1fr}
-  .why-list{grid-template-columns:1fr}
 }
 @media (max-width:700px){
   body{font-size:17px}
@@ -396,6 +404,8 @@ footer ul a:hover{color:#fff;padding-left:6px}
 @media (max-width:700px){.bento{grid-template-columns:1fr}.tile{min-height:0}.tile h3{margin-top:30px}}
 @media (max-width:1000px){.partner .ptop{grid-template-columns:1fr;gap:26px}.incl{grid-template-columns:1fr 1fr}.incl > div:nth-child(2){border-right:0}.incl > div:nth-child(3){padding-left:0;border-top:1px solid var(--line)}.incl > div:nth-child(4){border-top:1px solid var(--line)}.pshot{padding:26px 22px 0}.pshot .tag{position:relative;left:0;bottom:0;margin:-30px 0 22px;max-width:none}}
 @media (max-width:700px){.partner{padding:80px 0}.incl{grid-template-columns:1fr}.incl > div,.incl > div + div{padding:22px 0;border-right:0;border-top:1px solid var(--line)}.pshot .tag b{font-size:46px}}
+@media (max-width:1000px){.why .pledge{grid-template-columns:1fr;gap:22px;padding:48px 36px}.why-list{grid-template-columns:1fr 1fr}.why-list .it:nth-child(3n){border-right:1px solid var(--line)}.why-list .it:nth-child(2n){border-right:0}.why-list .it:nth-child(n+4){border-bottom:1px solid var(--line)}.why-list .it:nth-child(n+5){border-bottom:0}}
+@media (max-width:700px){.why .pledge{padding:40px 26px}.why-list{grid-template-columns:1fr}.why-list .it,.why-list .it:nth-child(n){border-right:0;border-bottom:1px solid var(--line);padding:30px 26px}.why-list .it:last-child{border-bottom:0}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Digital Marketers Chicago","url":"https://digitalmarketerschicago.com/","logo":"https://digitalmarketerschicago.com/wp-content/uploads/2025/04/header-logo-1.png","telephone":"+1-312-626-7445","email":"info@digitalmarketerschicago.com","foundingDate":"2011","address":{"@type":"PostalAddress","streetAddress":"2835 N Sheffield Avenue, Suite 209","addressLocality":"Chicago","addressRegion":"IL","postalCode":"60657","addressCountry":"US"},"sameAs":["https://www.linkedin.com/in/arthurrouse/","https://www.facebook.com/digitalmarketerschicago","https://www.instagram.com/digitalmarketerschicago","https://youtube.com/channel/UCLxKYpLFgL5vmGdOPd6EXaw"]}
@@ -615,18 +625,11 @@ footer ul a:hover{color:#fff;padding-left:6px}
 
 <section class="why">
   <div class="wrap">
-    <div class="side">
+    <div class="pledge">
       <h2 class="display">We're built differently</h2>
-      <p class="lead">Arthur is involved in every engagement strategy and reviews every monthly report. Day to day, you work with your dedicated account lead, never an outsourced overseas team.</p>
+      <p>Arthur is involved in every engagement strategy and reviews every monthly report. Day to day, you work with your dedicated account lead, never an outsourced overseas team.</p>
     </div>
-    <div class="why-list">
-      <div><h3>Strengthen your brand</h3><p>We build strong digital foundations so your organic traffic is solid, before you spend a dollar on ads.</p></div>
-      <div><h3>Plan your strategy</h3><p>We help craft your strategy and define objectives that map to your actual business goals.</p></div>
-      <div><h3>Understand your results</h3><p>Data rules. We measure results and present them clearly, every month, no spin.</p></div>
-      <div><h3>Benefit from unique tactics</h3><p>Our proprietary mix of tactics aligns with Google's algorithms so you rank higher and get more leads.</p></div>
-      <div><h3>Increase your ROI</h3><p>We don't throw money at ads. We'll be efficient with your budget and drive the best result per dollar.</p></div>
-      <div><h3>Captivate prospects</h3><p>We'll make key design changes that encourage prospects to stay on the page longer and convert.</p></div>
-    </div>
+    <div class="why-list"><div class="it"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><polyline points="8.5,12 11,14.5 15.5,9.5"/></svg></div><h3>Strengthen your brand</h3><p>We build strong digital foundations so your organic traffic is solid, before you spend a dollar on ads.</p></div><div class="it"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/></svg></div><h3>Plan your strategy</h3><p>We help craft your strategy and define objectives that map to your actual business goals.</p></div><div class="it"><div class="ico"><svg viewBox="0 0 24 24"><line x1="5" y1="20" x2="5" y2="11"/><line x1="12" y1="20" x2="12" y2="5"/><line x1="19" y1="20" x2="19" y2="14"/></svg></div><h3>Understand your results</h3><p>Data rules. We measure results and present them clearly, every month, no spin.</p></div><div class="it"><div class="ico"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></div><h3>Benefit from unique tactics</h3><p>Our proprietary mix of tactics aligns with Google's algorithms so you rank higher and get more leads.</p></div><div class="it"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.2c-.4-.8-1.3-1.2-2.5-1.2-1.5 0-2.5.8-2.5 1.9 0 2.7 5 1.2 5 4 0 1.1-1.1 2-2.6 2-1.3 0-2.2-.5-2.7-1.4M12 6.5V8M12 16v1.5"/></svg></div><h3>Increase your ROI</h3><p>We don't throw money at ads. We'll be efficient with your budget and drive the best result per dollar.</p></div><div class="it"><div class="ico"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Captivate prospects</h3><p>We'll make key design changes that encourage prospects to stay on the page longer and convert.</p></div></div>
   </div>
 </section>
 

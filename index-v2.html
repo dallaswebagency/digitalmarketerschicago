@@ -587,6 +587,21 @@ footer ul a:hover{color:#fff;padding-left:6px}
 .hcard.sent .hc-body{display:none}.hcard.sent .hc-sent{display:block}
 @media (max-width:1100px){.hcard{justify-self:start;max-width:520px}}
 @media (max-width:700px){.hcard{padding:24px 20px 20px}.hcard::before{display:none}}
+
+/* simple dropdown menus */
+@media (min-width:1001px){
+.has-dd{position:relative}
+.dd{left:0!important;right:auto!important;width:max-content;min-width:250px!important;padding-top:12px}
+.dd ul.mega,.dd ul.mega.serv,.dd ul.mega.ind{display:grid;grid-template-columns:1fr;gap:2px;padding:10px;border-radius:14px;border-top:4px solid var(--red);background:#fff;box-shadow:0 30px 60px -20px rgba(0,0,0,.55)}
+.dd ul.mega.ind{grid-template-columns:1fr 1fr;min-width:440px}
+.dd a.mc,.dd a.mc.small,.dd ul.mega.ind a.mc,.dd ul.mega li>a.mc{display:flex;flex-direction:row;align-items:center;gap:12px;min-height:0;height:auto;padding:10px 14px;border-radius:8px;background:transparent!important;color:var(--ink);transform:none;overflow:visible}
+.dd a.mc:hover{background:var(--stone)!important;color:var(--red);transform:none}
+.dd a.mc .ic{position:static;width:34px;height:34px;border-radius:9px;flex:none;background:#FCE9EA}
+.dd a.mc .ic svg{width:18px;height:18px;stroke:var(--red)}
+.dd a.mc b{font-size:16.5px;font-weight:700;margin:0;letter-spacing:0;line-height:1.2;color:inherit}
+.dd a.mc small,.dd a.mc em{display:none}
+.dd .mcta-wrap,.dd ul.serv .mcta-wrap,.dd ul.ind .mcta-wrap{display:none}
+}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Digital Marketers Chicago","url":"https://digitalmarketerschicago.com/","logo":"https://digitalmarketerschicago.com/wp-content/uploads/2025/04/header-logo-1.png","telephone":"+1-312-626-7445","email":"info@digitalmarketerschicago.com","foundingDate":"2011","address":{"@type":"PostalAddress","streetAddress":"2835 N Sheffield Avenue, Suite 209","addressLocality":"Chicago","addressRegion":"IL","postalCode":"60657","addressCountry":"US"},"sameAs":["https://www.linkedin.com/in/arthurrouse/","https://www.facebook.com/digitalmarketerschicago","https://www.instagram.com/digitalmarketerschicago","https://youtube.com/channel/UCLxKYpLFgL5vmGdOPd6EXaw"]}

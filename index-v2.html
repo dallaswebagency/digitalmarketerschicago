@@ -608,6 +608,21 @@ nav.bar .menu li.has-dd{position:relative!important}
 nav.bar .menu li.has-dd>.dd{position:absolute;top:100%;left:0!important;right:auto!important;text-align:left}
 .dd a.mc,.dd a.mc.small,.dd ul.mega.ind a.mc,.dd ul.mega li>a.mc{justify-content:flex-start;text-align:left}
 }
+
+/* small-screen safety */
+body{overflow-x:clip}
+h1,h2,h3,h4,p,li,a,b,span{overflow-wrap:break-word}
+@media (max-width:1000px){
+  .hero .wrap,.partner .wrap,.services .wrap,.why .wrap,.faq .wrap,.audit .wrap,.final .wrap{grid-template-columns:minmax(0,1fr)}
+  .wrap>*,.final .wrap>*,.card,.hcard{min-width:0}
+}
+@media (max-width:420px){
+  .btn{white-space:normal;text-align:center;line-height:1.25;padding-left:22px;padding-right:22px}
+  .f-rate{white-space:normal;flex-wrap:wrap}
+  .wrap{padding-left:22px;padding-right:22px}
+  .final .form-body,body.v2 .final .form-body{grid-template-columns:minmax(0,1fr)}
+  .stat .n{font-size:56px}
+}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Digital Marketers Chicago","url":"https://digitalmarketerschicago.com/","logo":"https://digitalmarketerschicago.com/wp-content/uploads/2025/04/header-logo-1.png","telephone":"+1-312-626-7445","email":"info@digitalmarketerschicago.com","foundingDate":"2011","address":{"@type":"PostalAddress","streetAddress":"2835 N Sheffield Avenue, Suite 209","addressLocality":"Chicago","addressRegion":"IL","postalCode":"60657","addressCountry":"US"},"sameAs":["https://www.linkedin.com/in/arthurrouse/","https://www.facebook.com/digitalmarketerschicago","https://www.instagram.com/digitalmarketerschicago","https://youtube.com/channel/UCLxKYpLFgL5vmGdOPd6EXaw"]}

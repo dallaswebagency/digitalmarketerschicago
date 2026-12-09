@@ -530,6 +530,43 @@ footer ul a:hover{color:#fff;padding-left:6px}
 }
 @media (max-width:380px){.hero h1{font-size:32px}.f-rate{font-size:14px;padding-right:12px}}
 
+/* ===== v2 conversion layer ===== */
+.hform{max-width:560px;margin-bottom:30px}
+.hform label{display:block;font-weight:700;font-size:16px;margin-bottom:10px;color:#fff}
+.hform .hrow{display:flex;gap:8px;background:#fff;border-radius:999px;padding:7px;box-shadow:0 24px 50px -24px rgba(0,0,0,.7)}
+.hform input{flex:1;min-width:0;border:0;background:transparent;padding:0 20px;font:inherit;font-size:17px;color:var(--black);outline:0}
+.hform .btn{padding:16px 28px;font-size:16px}
+.hform .hsub{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;margin-top:12px;font-size:15px;color:rgba(255,255,255,.8)}
+.hform .hsub a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.cstrip{background:var(--red);color:#fff;padding:34px 0}
+.cstrip .wrap{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.cstrip h3{font-size:clamp(22px,2.2vw,28px);font-weight:800;letter-spacing:-.025em;line-height:1.15;margin-bottom:4px}
+.cstrip p{font-size:17px;color:rgba(255,255,255,.9)}
+.cstrip .acts{display:flex;gap:10px;flex-wrap:wrap}
+.cstrip .btn{padding:15px 28px}
+.btn-white{background:#fff;color:var(--black)}.btn-white:hover{background:var(--black);color:#fff}
+.btn-ghost2{border:2px solid rgba(255,255,255,.7);color:#fff}.btn-ghost2:hover{background:#fff;color:var(--red)}
+.trust .wrap{background:var(--red)}
+.trust .wrap::after{border-color:rgba(255,255,255,.16)}
+.rating,.reason{border-color:rgba(255,255,255,.28)}
+.reason .ic{background:#fff;color:var(--red)}
+.rating .stars-big svg{fill:#fff}
+.f-cta .box{background:#fff;color:var(--black)}
+.f-cta .box::after{border-color:rgba(219,13,21,.12)}
+.f-cta h2,.f-cta .bigtel{color:var(--black)}.f-cta p{color:#555}
+.f-cta .b-white{background:var(--red);color:#fff}.f-cta .b-white:hover{background:var(--black)}
+.f-cta .b-ghost{border-color:var(--black);color:var(--black)}.f-cta .b-ghost:hover{background:var(--black);color:#fff}
+.fab{position:fixed;right:22px;bottom:22px;z-index:55;background:var(--red);color:#fff;font-weight:700;padding:15px 24px;border-radius:999px;box-shadow:0 18px 36px -12px rgba(219,13,21,.7);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .25s,transform .25s}
+.fab.on{opacity:1;transform:none;pointer-events:auto}
+.fab:hover{background:var(--red-d)}
+@media (max-width:700px){
+  .hform .hrow{flex-direction:column;border-radius:22px;padding:8px}
+  .hform input{padding:14px 16px}
+  .hform .btn{width:100%}
+  .cstrip{padding:30px 0}.cstrip .acts .btn{flex:1 1 100%}
+  .fab{display:none}
+}
+
 /* popup */
 .pop{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px;background:rgba(5,5,5,.72);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
 .pop.on{opacity:1;visibility:visible}
@@ -568,6 +605,181 @@ footer ul a:hover{color:#fff;padding-left:6px}
   .pop .pclose{background:rgba(255,255,255,.18);color:#fff}
 }
 @media (prefers-reduced-motion:reduce){.pop,.pop .pbox{transition:none}}
+
+/* v2 centered hero */
+.hero .wrap{grid-template-columns:1fr;justify-items:center;text-align:center}
+.hero-copy{max-width:860px;margin:0 auto;display:flex;flex-direction:column;align-items:center;padding-bottom:0}
+.hero h1{text-align:center}
+.hero .sub{margin-left:auto;margin-right:auto;max-width:620px}
+.hform{width:100%;margin-left:auto;margin-right:auto}
+.hform .hsub{justify-content:center;gap:10px 26px}
+.gproof{justify-content:center}
+@media (max-width:700px){.hero{padding:150px 0 80px}}
+
+/* ===== v2 section layouts ===== */
+/* trust: floating white card with red rating cell */
+body.v2 .hero{padding-bottom:120px}
+body.v2 .trust{background:var(--paper);padding:0 0 76px;margin-top:-70px;position:relative;z-index:6}
+body.v2 .trust .wrap{grid-template-columns:310px 1fr;background:#fff;color:var(--black);border-radius:22px;overflow:visible;box-shadow:0 34px 70px -34px rgba(10,10,10,.5)}
+body.v2 .trust .wrap::after{display:none}
+body.v2 .rating{background:var(--red);border:0;border-radius:22px 0 0 22px;padding:34px 32px}
+body.v2 .rating .stars-big svg{fill:#fff}
+body.v2 .rating p{color:rgba(255,255,255,.92)}
+body.v2 .reasons{grid-template-columns:repeat(3,1fr)}
+body.v2 .reason{flex-direction:row;align-items:flex-start;gap:16px;padding:34px 26px;border-left:1px solid var(--line);color:var(--black)}
+body.v2 .reason:hover{background:transparent}
+body.v2 .reason .ic{flex:none;width:46px;height:46px;border-radius:50%;background:#FCE9EA;color:var(--red);margin:0}
+body.v2 .reason .ic svg{width:22px;height:22px}
+body.v2 .reason h3{color:var(--black);font-size:19px;margin-bottom:6px}
+body.v2 .reason p{color:var(--grey);font-size:16px;line-height:1.5}
+/* services: full-width rows */
+body.v2 .services{background:#fff;padding:110px 0 100px}
+body.v2 .services .wrap{display:block}
+body.v2 .services .sl{position:static;display:grid;grid-template-columns:1fr 360px;gap:14px 50px;align-items:center;margin-bottom:46px}
+body.v2 .services .sl .display,body.v2 .services .sl .lead{grid-column:1;margin:0}
+body.v2 .services .sl .sbox{grid-column:2;grid-row:1/3;margin:0}
+body.v2 .sr{display:block;border-top:2px solid var(--black)}
+body.v2 .sr .col,body.v2 .sr .col.off{display:block;margin:0}
+body.v2 .sc{display:grid;grid-template-columns:64px 1fr 1.3fr 52px;gap:26px;align-items:center;padding:28px 22px;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;transform:none;transition:background .25s,color .25s,padding .25s}
+body.v2 .sc:hover{background:var(--black);color:#fff;transform:none;padding-left:34px;border-color:var(--black)}
+body.v2 .sc .sic{position:static;margin:0;width:56px;height:56px;border-radius:50%;background:#FCE9EA;color:var(--red);display:grid;place-items:center;transition:background .25s,color .25s}
+body.v2 .sc:hover .sic{background:var(--red);color:#fff}
+body.v2 .sc h3{font-size:clamp(24px,2.4vw,34px);margin:0;letter-spacing:-.03em}
+body.v2 .sc p{margin:0;font-size:17px}
+body.v2 .sc:hover p{color:rgba(255,255,255,.8)}
+body.v2 .sc .go{position:static;justify-self:end;background:var(--black)}
+body.v2 .sc:hover .go{background:var(--red)}
+/* logos: light single row, no tiles */
+body.v2 .logos{background:#fff;color:var(--black);padding:46px 0 54px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+body.v2 .logos .lhead{text-align:left;max-width:1292px;margin:0 auto 22px;padding:0 24px}
+body.v2 .logos .lhead p{font-family:"Work Sans",sans-serif;font-size:15.5px;font-weight:700;color:var(--grey)}
+body.v2 .logos .mrow.rev{display:none}
+body.v2 .lt{background:transparent;border-radius:0;border:0;width:170px;height:72px;padding:8px 18px}
+body.v2 .lt:hover{transform:none}
+/* partner: centered intro, dark dashboard, include cards */
+body.v2 .partner{padding:110px 0 100px}
+body.v2 .partner .ptop{grid-template-columns:1fr;gap:22px;justify-items:center;text-align:center}
+body.v2 .partner .ptop>div{max-width:760px}
+body.v2 .tools{justify-content:center}
+body.v2 .pshot{background:var(--black);border-radius:26px;padding:40px 40px 0}
+body.v2 .pshot::before{background:transparent;border:46px solid var(--red);width:300px;height:300px;right:-90px;top:-110px}
+body.v2 .partner .wrap>h3{text-align:center;margin-top:60px!important}
+body.v2 .incl{border-top:0;gap:16px}
+body.v2 .incl>div,body.v2 .incl>div+div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px}
+body.v2 .partner .pcta{justify-content:center}
+/* stats: dark cards */
+body.v2 .stats{background:var(--black);padding:100px 0}
+body.v2 .stats .top{flex-direction:column;align-items:center;text-align:center;margin-bottom:54px}
+body.v2 .stat-row{gap:20px}
+body.v2 .stat{background:#151515;border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:40px 34px}
+body.v2 .stat .n small{color:var(--red)}
+body.v2 .stat p{border-top:3px solid var(--red);color:rgba(255,255,255,.82);max-width:none}
+/* stories: editorial rows */
+body.v2 .stories{background:#fff;padding:110px 0}
+body.v2 .stories h2{max-width:none;text-align:center;margin-bottom:50px}
+body.v2 .story-grid{display:block}
+body.v2 .quote,body.v2 .quote.big,body.v2 .quote.small{display:grid;grid-template-columns:270px 1fr;gap:0 56px;background:transparent;color:var(--black);border:0;border-top:2px solid var(--black);border-radius:0;padding:46px 0}
+body.v2 .quote:last-child{border-bottom:1px solid var(--line)}
+body.v2 .quote .who{grid-column:1;grid-row:1;display:flex;flex-direction:column;align-items:flex-start;gap:6px;color:var(--black)}
+body.v2 .quote .who img{width:92px;height:92px;border-radius:50%;object-fit:cover;margin-bottom:10px}
+body.v2 .quote .who span{color:var(--grey)}
+body.v2 .quote .who a,body.v2 .quote.small .who a{color:var(--black);border-color:var(--red);margin-top:8px}
+body.v2 .quote blockquote,body.v2 .quote.big blockquote,body.v2 .quote.small blockquote{grid-column:2;grid-row:1;margin:0;font-size:clamp(20px,1.9vw,26px);line-height:1.5;color:var(--black)}
+/* why: black pledge band + card grid */
+body.v2 .why{background:var(--paper)}
+body.v2 .why .pledge{background:var(--black);border-radius:26px;padding:54px 56px;grid-template-columns:.85fr 1.15fr}
+body.v2 .why .pledge::after{left:auto;right:-70px;top:-110px;bottom:auto;width:210px;height:210px;border:38px solid var(--red)}
+body.v2 .why-list{background:transparent;gap:18px;margin-top:18px;border-radius:0;overflow:visible}
+body.v2 .why-list .it,body.v2 .why-list .it:nth-child(n){background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px;display:grid;grid-template-columns:auto 1fr;gap:0 18px;align-items:center}
+body.v2 .why-list .ico{width:54px;height:54px;border-radius:50%;margin:0;background:#FCE9EA}
+body.v2 .why-list h3{margin:0}
+body.v2 .why-list p{grid-column:1/-1;margin-top:16px}
+/* audit: red panel with pill input */
+body.v2 .audit{background:#F6F0EF radial-gradient(rgba(219,13,21,.13) 1.2px,transparent 1.4px) 0 0/22px 22px;color:var(--black);padding:80px 0}
+body.v2 .audit .wrap{display:block;max-width:960px;background:var(--red);color:#fff;border-radius:26px;padding:56px 48px;text-align:center;position:relative;overflow:hidden}
+body.v2 .audit .wrap::after{content:"";position:absolute;left:-70px;bottom:-110px;width:210px;height:210px;border-radius:50%;border:38px solid rgba(255,255,255,.15);pointer-events:none}
+body.v2 .audit h2{color:#fff;font-size:clamp(28px,3vw,40px);margin-bottom:8px}
+body.v2 .audit .wrap p{color:rgba(255,255,255,.92)}
+body.v2 .audit form{position:relative;z-index:1;display:flex;gap:8px;background:#fff;border-radius:999px;padding:7px;max-width:640px;margin:26px auto 0}
+body.v2 .audit form input{flex:1;min-width:0;border:0;background:transparent;padding:0 20px;font:inherit;font-size:17px;color:var(--black);outline:0;height:auto}
+body.v2 .audit form .btn{background:var(--black);color:#fff;padding:16px 28px}
+body.v2 .audit form .btn:hover{background:var(--red-d)}
+body.v2 .audit .note{margin-top:14px;font-size:15px}
+/* faq: header row + two-column cards */
+body.v2 .faq{background:#fff}
+body.v2 .faq .wrap{display:block}
+body.v2 .faq .side{position:static;display:grid;grid-template-columns:1fr 380px;gap:14px 50px;align-items:center;margin-bottom:44px}
+body.v2 .faq .side .display,body.v2 .faq .side .lead{grid-column:1;margin:0}
+body.v2 .faq .side .help{grid-column:2;grid-row:1/3;margin:0}
+body.v2 .acc{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;border:0}
+body.v2 .acc details{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:0 26px;margin:0}
+body.v2 .acc details[open]{background:#fff;border-color:var(--black)}
+/* reviews: masonry wall */
+body.v2 .reviews{background:var(--stone)}
+body.v2 .rail{display:block;column-count:3;column-gap:20px;overflow:visible;max-width:1292px;margin:0 auto;padding:0 24px;scroll-snap-type:none}
+body.v2 .rv{display:flex;break-inside:avoid;margin:0 0 20px;width:100%;max-width:none;flex-basis:auto}
+/* final: centered, horizontal form */
+body.v2 .final .wrap{grid-template-columns:1fr;gap:40px;max-width:1100px}
+body.v2 .final .wrap>div:first-child{text-align:center}
+body.v2 .final .lead{margin-left:auto;margin-right:auto}
+body.v2 .final .promise{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 32px;text-align:left}
+body.v2 .final .contact{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 56px;text-align:left}
+body.v2 .final .card{border-radius:26px;max-width:none}
+body.v2 .final .form-body{display:grid;grid-template-columns:repeat(3,1fr);gap:0 18px}
+body.v2 .final .form-body h2,body.v2 .final .form-body .intro,body.v2 .final .form-body .btn,body.v2 .final .form-body .fine{grid-column:1/-1}
+@media (max-width:1100px){
+  body.v2 .trust .wrap{grid-template-columns:1fr}
+  body.v2 .rating{border-radius:22px 22px 0 0}
+  body.v2 .sc{grid-template-columns:56px 1fr 52px}
+  body.v2 .sc p{grid-column:2/3;grid-row:2}
+  body.v2 .sc .go{grid-row:1/3;grid-column:3}
+  body.v2 .incl{grid-template-columns:1fr 1fr}
+  body.v2 .rail{column-count:2}
+}
+@media (max-width:1000px){
+  body.v2 .services .sl,body.v2 .faq .side{grid-template-columns:1fr}
+  body.v2 .services .sl .sbox,body.v2 .faq .side .help{grid-column:1;grid-row:auto}
+  body.v2 .acc{grid-template-columns:1fr}
+  body.v2 .why .pledge{grid-template-columns:1fr;padding:40px 30px;gap:20px}
+  body.v2 .quote,body.v2 .quote.big,body.v2 .quote.small{grid-template-columns:1fr;gap:22px}
+  body.v2 .quote .who,body.v2 .quote blockquote{grid-column:1}
+  body.v2 .quote blockquote{grid-row:1}body.v2 .quote .who{grid-row:2;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 16px}
+  body.v2 .quote .who img{margin:0}
+  body.v2 .final .form-body{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+  body.v2 .hero{padding-bottom:90px}
+  body.v2 .trust{margin-top:-50px;padding-bottom:56px}
+  body.v2 .reasons{grid-template-columns:1fr}
+  body.v2 .reason{border-left:0;border-top:1px solid var(--line);padding:24px}
+  body.v2 .services,body.v2 .partner,body.v2 .stories{padding:70px 0}
+  body.v2 .sc{padding:22px 4px;gap:14px 16px}
+  body.v2 .sc:hover{padding-left:12px}
+  body.v2 .sc .sic{width:48px;height:48px}
+  body.v2 .incl{grid-template-columns:1fr}
+  body.v2 .pshot{padding:22px 16px 0;border-radius:20px}
+  body.v2 .stat{padding:30px 26px}
+  body.v2 .why .pledge{border-radius:20px}
+  body.v2 .why-list{grid-template-columns:1fr}
+  body.v2 .audit .wrap{padding:40px 22px;border-radius:22px}
+  body.v2 .audit form{flex-direction:column;border-radius:20px}
+  body.v2 .audit form input{padding:14px 16px}
+  body.v2 .audit form .btn{width:100%}
+  body.v2 .rail{column-count:1}
+  body.v2 .acc details{padding:0 20px}
+  body.v2 .lt{width:140px;height:60px}
+}
+
+/* moving hero words */
+body.v2 .hero h1 .rot{display:inline-block;font-style:normal;background:var(--red);color:#fff;padding:0 .22em .04em;border-radius:.2em;margin-left:.04em;will-change:transform,opacity}
+@media (max-width:700px){body.v2 .hero h1 .rot{padding:0 .18em .02em}}
+
+body.v2 .lt img{filter:none;opacity:1}
+body.v2 .lt{width:190px;height:80px;padding:8px 22px}
+body.v2 .logos .track{animation-duration:48s}
+
+body.v2 .services .sl,body.v2 .faq .side{align-content:center;grid-template-rows:auto auto}
+@media (max-width:1000px){body.v2 .services .sl,body.v2 .faq .side{grid-template-rows:none}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Digital Marketers Chicago","url":"https://digitalmarketerschicago.com/","logo":"https://digitalmarketerschicago.com/wp-content/uploads/2025/04/header-logo-1.png","telephone":"+1-312-626-7445","email":"info@digitalmarketerschicago.com","foundingDate":"2011","address":{"@type":"PostalAddress","streetAddress":"2835 N Sheffield Avenue, Suite 209","addressLocality":"Chicago","addressRegion":"IL","postalCode":"60657","addressCountry":"US"},"sameAs":["https://www.linkedin.com/in/arthurrouse/","https://www.facebook.com/digitalmarketerschicago","https://www.instagram.com/digitalmarketerschicago","https://youtube.com/channel/UCLxKYpLFgL5vmGdOPd6EXaw"]}
@@ -605,7 +817,7 @@ window.__fixImg=fix;
 })();
 </script>
 </head>
-<body>
+<body class="v2">
 
 <header class="site-header" id="top">
   <div class="strip"><div class="wrap">
@@ -638,30 +850,19 @@ window.__fixImg=fix;
   </video>
   <div class="wrap">
     <div class="hero-copy">
-      <h1><span>Rank higher.</span><span>Get more leads.</span><span class="r">Grow your business faster.</span></h1>
+      <h1 aria-label="Rank higher on Google. Get more leads. Grow your business faster."><span aria-hidden="true">Rank higher on <em class="rot" data-w="Google|Google Maps|ChatGPT|AI search">Google</em></span><span aria-hidden="true">Get more <em class="rot" data-w="leads|phone calls|customers|booked consults">leads</em></span><span class="r" aria-hidden="true">Grow your business faster.</span></h1>
       <p class="sub">Trusted by Chicago and nationwide businesses to generate measurable online growth.</p>
-      <div class="hero-btns">
-        <a class="btn btn-red" href="#contact">Get my free plan</a>
-        <a class="btn btn-line" href="tel:3126267445">Call 312-626-7445</a>
-      </div>
+      <form class="hform" onsubmit="return heroGo(this)">
+        <label for="hw">Free SEO audit for your website</label>
+        <div class="hrow"><input id="hw" name="website" placeholder="yourcompany.com" autocomplete="url" aria-label="Your website"><button class="btn btn-red" type="submit">Get my free audit</button></div>
+        <div class="hsub"><span>No obligation. Month-to-month.</span><a href="tel:3126267445">Or call 312-626-7445</a></div>
+      </form>
       <a class="gproof" href="#reviews">
         <svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3A12 12 0 1 1 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7A20 20 0 1 0 44 24c0-1.2-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8A12 12 0 0 1 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7A20 20 0 0 0 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2A12 12 0 0 1 12.7 28l-6.5 5A20 20 0 0 0 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3a12 12 0 0 1-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.2-.1-2.4-.4-3.5z"/></svg>
         <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span>5.0 on Google, over 35 reviews</span>
       </a>
     </div>
-    <div class="hstack" aria-label="Client review">
-      <span class="pill p1"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="21" y2="21"/><polyline points="7.5,12 10,9.5 12,11 14,8.5"/></svg></i>SEO / AEO</span>
-      <span class="pill p2"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg></i>AI Marketing</span>
-      <span class="pill p3"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="18" x2="12" y2="21"/></svg></i>Web Development</span>
-      <span class="pill p4"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M13.5 9.2c-.3-.7-1-1-1.8-1-1.1 0-1.8.6-1.8 1.4 0 2 3.6.9 3.6 2.9 0 .8-.8 1.5-1.9 1.5-.9 0-1.6-.4-1.9-1M11.8 7v1.2M11.8 13.8V15"/><polyline points="14,17 15,21 17,19"/></svg></i>Paid Ads</span>
-      <div class="rcard back2"></div><div class="rcard back1"></div>
-      <div class="rcard front">
-        <div class="rs">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <p class="rq">&ldquo;He is the ultimate professional.&rdquo;</p>
-        <div class="rwho"><span class="av">KH</span><div><b>Kory Helfman</b><small>Google review</small></div></div>
       </div>
-    </div>
-  </div>
 </section>
 
 <section class="trust" aria-label="Why choose us">
@@ -703,6 +904,7 @@ window.__fixImg=fix;
   </div>
 </section>
 
+<section class="cstrip"><div class="wrap"><div><h3>Not sure which service you need?</h3><p>Talk to a real person in Chicago and get a clear plan in one call.</p></div><div class="acts"><a class="btn btn-white" href="#contact">Book a free consult</a><a class="btn btn-ghost2" href="tel:3126267445">Call 312-626-7445</a></div></div></section>
 <section class="logos" aria-label="Clients">
   <div class="lhead"><p>Chicago businesses that trust us with their marketing</p></div>
   <div class="mrow"><div class="track" id="track">
@@ -776,6 +978,7 @@ window.__fixImg=fix;
   </div>
 </section>
 
+<section class="cstrip"><div class="wrap"><div><h3>See what these results could look like for you</h3><p>Get a free SEO audit of your site and see where you stand.</p></div><div class="acts"><a class="btn btn-white" href="#contact">Get my free audit</a><a class="btn btn-ghost2" href="tel:3126267445">Call 312-626-7445</a></div></div></section>
 <section class="why">
   <div class="wrap">
     <div class="pledge">
@@ -822,6 +1025,7 @@ window.__fixImg=fix;
   </div>
 </section>
 
+<section class="cstrip"><div class="wrap"><div><h3>Still have questions?</h3><p>Call 312-626-7445 or send us a message. We reply the same business day.</p></div><div class="acts"><a class="btn btn-white" href="#contact">Schedule a call</a><a class="btn btn-ghost2" href="tel:3126267445">Call 312-626-7445</a></div></div></section>
 <section class="reviews" id="reviews">
   <div class="wrap head">
     <h2 class="display">What our clients say</h2>
@@ -981,6 +1185,32 @@ document.addEventListener('mouseout',function(e){if(!e.relatedTarget&&e.clientY<
 // never interrupt someone already in the contact form
 document.querySelectorAll('#contact input').forEach(function(i){i.addEventListener('focus',function(){mark()})});
 })();
+</script>
+<script>
+(function(){var t1=document.getElementById('track'),t2=document.getElementById('track2');if(!t1||!t2)return;
+var a=[].slice.call(t1.children),b=[].slice.call(t2.children);a=a.slice(0,a.length/2);b=b.slice(0,b.length/2);
+var all=a.concat(b);t1.innerHTML='';all.forEach(function(n){t1.appendChild(n)});all.forEach(function(n){t1.appendChild(n.cloneNode(true))});t2.innerHTML=''})();
+</script>
+<script>
+(function(){
+var els=document.querySelectorAll('.rot');if(!els.length)return;
+if(matchMedia('(prefers-reduced-motion:reduce)').matches||!els[0].animate)return;
+els.forEach(function(el,n){
+  var w=el.getAttribute('data-w').split('|'),i=0;
+  function step(){
+    el.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(-55%)',opacity:0}],{duration:240,easing:'ease-in'}).onfinish=function(){
+      i=(i+1)%w.length;el.textContent=w[i];
+      el.animate([{transform:'translateY(55%)',opacity:0},{transform:'none',opacity:1}],{duration:300,easing:'ease-out'});
+    };
+  }
+  setTimeout(function(){step();setInterval(step,2600)},1800+n*1300);
+});
+})();
+</script>
+<a class="fab" href="#contact">Free SEO audit</a>
+<script>
+function heroGo(f){var v=f.website.value.trim(),t=document.getElementById('w2');if(t&&v)t.value=v;document.getElementById('contact').scrollIntoView({behavior:'smooth'});return false}
+(function(){var f=document.querySelector('.fab');function u(){var y=scrollY>700;var c=document.getElementById('contact').getBoundingClientRect();f.classList.toggle('on',y&&!(c.top<innerHeight&&c.bottom>0))}addEventListener('scroll',u,{passive:true});u()})();
 </script>
 </body>
 </html>

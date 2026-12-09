@@ -796,6 +796,22 @@ body.v2 .sc.on .go{display:grid;animation:scIn .5s .2s both}
   body.v2 .sc .sic{left:18px}
 }
 @media (prefers-reduced-motion:reduce){body.v2 .sc,body.v2 .sc.on p,body.v2 .sc.on .go{transition:none;animation:none}}
+
+/* trust: compact box */
+body.v2 .trust .wrap{padding:0;width:min(1240px,calc(100% - 48px));grid-template-columns:260px 1fr;align-items:stretch}
+body.v2 .trust{padding-bottom:56px}
+body.v2 .rating{padding:22px 26px;justify-content:center}
+body.v2 .rating .g{width:32px;height:32px;padding:5px;margin-bottom:10px}
+body.v2 .rating .score-n{font-size:48px}
+body.v2 .rating .stars-big{margin:8px 0 8px}
+body.v2 .rating .stars-big svg{width:17px;height:17px}
+body.v2 .rating p{font-size:14.5px;line-height:1.4;max-width:none}
+body.v2 .reason{padding:22px 22px;gap:14px;align-items:flex-start}
+body.v2 .reason .ic{width:42px;height:42px}
+body.v2 .reason h3{font-size:17.5px;margin-bottom:4px}
+body.v2 .reason p{font-size:14.5px;line-height:1.45}
+@media (max-width:1100px){body.v2 .trust .wrap{grid-template-columns:1fr}}
+@media (max-width:700px){body.v2 .reason{padding:18px 20px}body.v2 .rating{padding:20px 22px}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Digital Marketers Chicago","url":"https://digitalmarketerschicago.com/","logo":"https://digitalmarketerschicago.com/wp-content/uploads/2025/04/header-logo-1.png","telephone":"+1-312-626-7445","email":"info@digitalmarketerschicago.com","foundingDate":"2011","address":{"@type":"PostalAddress","streetAddress":"2835 N Sheffield Avenue, Suite 209","addressLocality":"Chicago","addressRegion":"IL","postalCode":"60657","addressCountry":"US"},"sameAs":["https://www.linkedin.com/in/arthurrouse/","https://www.facebook.com/digitalmarketerschicago","https://www.instagram.com/digitalmarketerschicago","https://youtube.com/channel/UCLxKYpLFgL5vmGdOPd6EXaw"]}

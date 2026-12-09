@@ -131,22 +131,28 @@ form.sent .sent-msg{display:block}
 .reason p{font-size:18.5px;color:var(--grey);max-width:520px;line-height:1.55}
 
 /* services */
-.services{background:var(--paper);padding:120px 0}
-.services .wrap{display:grid;grid-template-columns:.8fr 1.4fr;gap:80px;align-items:start}
-.services .side{position:sticky;top:120px}
-.services .side h2{margin-bottom:20px}
-.services .side .actions{margin-top:34px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.services .side .actions a.tel{font-weight:700;border-bottom:2px solid var(--red)}
-.rows{border-top:2px solid var(--black)}
-.row{display:grid;grid-template-columns:64px 1fr;gap:26px;align-items:center;padding:30px 24px 30px 0;border-bottom:1px solid var(--line);position:relative;transition:padding .3s,background .25s,color .25s}
-.row img{width:64px;height:64px;object-fit:contain;transition:background .25s,padding .25s}
-.row h3{font-size:clamp(26px,2.8vw,38px);font-weight:800;letter-spacing:-.025em;margin-bottom:6px}
-.row p{font-size:17.5px;color:var(--grey);max-width:520px;transition:color .25s}
-.row::after{content:"Learn more";position:absolute;right:24px;top:50%;transform:translateY(-50%);font-weight:700;font-size:15px;color:var(--red);opacity:0;transition:opacity .25s}
-.row:hover{background:var(--black);color:#fff;padding-left:24px}
-.row:hover p{color:rgba(255,255,255,.75)}
-.row:hover::after{opacity:1;color:#fff}
-.row:hover img{background:#fff;border-radius:12px;padding:8px}
+.services{background:var(--ink);color:#fff;padding:120px 0}
+.services .head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;margin-bottom:56px}
+.services .head h2{max-width:640px}
+.services .head .lead{color:rgba(255,255,255,.72);max-width:460px}
+.bento{display:grid;grid-template-columns:1.1fr 1fr 1fr;grid-template-rows:repeat(2,minmax(300px,auto));gap:18px}
+.tile{display:flex;flex-direction:column;padding:34px 32px 30px;border-radius:6px;background:#202024;border:1px solid rgba(255,255,255,.1);transition:transform .25s,background .25s,border-color .25s}
+.tile:hover{transform:translateY(-6px);border-color:var(--red);background:#27272c}
+.tile .ic{width:76px;height:76px;border-radius:16px;background:#fff;display:grid;place-items:center;margin-bottom:auto}
+.tile .ic img{width:48px;height:48px;object-fit:contain}
+.tile h3{font-size:clamp(26px,2.4vw,34px);font-weight:800;letter-spacing:-.025em;margin:44px 0 10px}
+.tile p{font-size:18px;color:rgba(255,255,255,.75);line-height:1.55;margin-bottom:22px}
+.tile .more{font-weight:700;font-size:16px;border-bottom:2px solid var(--red);align-self:flex-start;padding-bottom:2px}
+.tile.feature{grid-row:span 2;background:var(--red);border-color:var(--red);padding:42px 38px 38px}
+.tile.feature:hover{background:var(--red-d);border-color:var(--red-d)}
+.tile.feature h3{font-size:clamp(40px,4.4vw,64px);letter-spacing:-.035em;line-height:1}
+.tile.feature p{color:#fff;font-size:21px;max-width:360px}
+.tile.feature .more{border-color:#fff}
+.tile.feature .ic{width:96px;height:96px;border-radius:20px}
+.tile.feature .ic img{width:62px;height:62px}
+.services .cta{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:56px;flex-wrap:wrap}
+.services .cta .or{color:rgba(255,255,255,.75)}
+.services .cta .or a{color:#fff;font-weight:700;border-bottom:2px solid var(--red)}
 
 /* logos */
 .logos{background:var(--stone);padding:70px 0}
@@ -321,7 +327,6 @@ footer ul a:hover{color:#fff;padding-left:6px}
 @media (max-width:700px){
   body{font-size:17px}
   .hero h1{font-size:clamp(44px,13vw,62px)}
-  .row{grid-template-columns:48px 1fr;gap:16px}.row img{width:48px;height:48px}.row::after{display:none}.row:hover{padding-left:0;background:transparent;color:inherit}.row:hover p{color:var(--grey)}.row:hover img{background:transparent;padding:0}
   .services,.partner,.stories,.why,.faq{padding:80px 0}
   .quote{padding:32px 24px}
   .rv{flex-basis:300px}
@@ -367,6 +372,8 @@ footer ul a:hover{color:#fff;padding-left:6px}
 }
 @media (max-width:1000px){.trust .wrap{grid-template-columns:1fr}.rating{padding:44px 32px}}
 @media (max-width:700px){.trust{padding:80px 0}.reason{grid-template-columns:60px 1fr;gap:18px;padding:26px 0}.reason .ic{width:60px;height:60px}.reason .ic svg{width:28px;height:28px}.reason:hover{padding-left:0}}
+@media (max-width:1000px){.bento{grid-template-columns:1fr 1fr}.tile.feature{grid-column:1/-1;grid-row:auto}.tile.feature .ic{margin-bottom:40px}}
+@media (max-width:700px){.bento{grid-template-columns:1fr}.tile{min-height:0}.tile h3{margin-top:30px}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Digital Marketers Chicago","url":"https://digitalmarketerschicago.com/","logo":"https://digitalmarketerschicago.com/wp-content/uploads/2025/04/header-logo-1.png","telephone":"+1-312-626-7445","email":"info@digitalmarketerschicago.com","foundingDate":"2011","address":{"@type":"PostalAddress","streetAddress":"2835 N Sheffield Avenue, Suite 209","addressLocality":"Chicago","addressRegion":"IL","postalCode":"60657","addressCountry":"US"},"sameAs":["https://www.linkedin.com/in/arthurrouse/","https://www.facebook.com/digitalmarketerschicago","https://www.instagram.com/digitalmarketerschicago","https://youtube.com/channel/UCLxKYpLFgL5vmGdOPd6EXaw"]}
@@ -493,20 +500,20 @@ footer ul a:hover{color:#fff;padding-left:6px}
 
 <section class="services" id="services">
   <div class="wrap">
-    <div class="side">
-      <h2 class="display">Five ways to grow your business</h2>
+    <div class="head">
+      <h2 class="display">What we do</h2>
       <p class="lead">Start with one, add more as you grow. Every plan is built around your goals.</p>
-      <div class="actions">
-        <a class="btn btn-red" href="#plan">Book a free consult</a>
-        <span>or call <a class="tel" href="tel:3126267445">312-626-7445</a></span>
-      </div>
     </div>
-    <div class="rows">
-      <a class="row" href="https://digitalmarketerschicago.com/search-engine-optimization/"><img src="https://digitalmarketerschicago.com/wp-content/uploads/2025/04/seo.png" alt=""><div><h3>SEO / AEO</h3><p>Turn your website into a lead-producing machine with our expertise.</p></div></a>
-      <a class="row" href="https://digitalmarketerschicago.com/wordpress-web-design-chicago/"><img src="https://digitalmarketerschicago.com/wp-content/uploads/2025/05/web.png" alt=""><div><h3>Web Development</h3><p>The best SEO starts with a strategically designed website.</p></div></a>
-      <a class="row" href="https://digitalmarketerschicago.com/social-media-marketing/"><img src="https://digitalmarketerschicago.com/wp-content/uploads/2025/07/paid-ad.png" alt=""><div><h3>Paid Ads</h3><p>Amplify your online reach with digital advertising. We manage your ads so you get the best return on your investment.</p></div></a>
-      <a class="row" href="https://digitalmarketerschicago.com/digital-marketing-consultant/seo-consulting/"><img src="https://digitalmarketerschicago.com/wp-content/uploads/2025/07/consulting.png" alt=""><div><h3>Consulting</h3><p>Have big goals but no idea how to achieve them? We will identify areas for improvement and define your strategy.</p></div></a>
-      <a class="row" href="https://digitalmarketerschicago.com/aeo-ai-search-visibility-services-chicago/"><img src="https://digitalmarketerschicago.com/wp-content/uploads/2026/05/ai-1.webp" alt=""><div><h3>AI Marketing</h3><p>Stay ahead of the curve. We use AI tools to find and communicate effectively with your target audience.</p></div></a>
+    <div class="bento">
+      <a class="tile feature" href="https://digitalmarketerschicago.com/search-engine-optimization/"><div class="ic"><img src="https://digitalmarketerschicago.com/wp-content/uploads/2025/04/seo.png" alt=""></div><div><h3>SEO / AEO</h3><p>Turn your website into a lead-producing machine with our expertise.</p><span class="more">Learn more</span></div></a>
+      <a class="tile" href="https://digitalmarketerschicago.com/wordpress-web-design-chicago/"><div class="ic"><img src="https://digitalmarketerschicago.com/wp-content/uploads/2025/05/web.png" alt=""></div><div><h3>Web Development</h3><p>The best SEO starts with a strategically designed website.</p><span class="more">Learn more</span></div></a>
+      <a class="tile" href="https://digitalmarketerschicago.com/social-media-marketing/"><div class="ic"><img src="https://digitalmarketerschicago.com/wp-content/uploads/2025/07/paid-ad.png" alt=""></div><div><h3>Paid Ads</h3><p>Amplify your online reach with digital advertising. We manage your ads so you get the best return on your investment.</p><span class="more">Learn more</span></div></a>
+      <a class="tile" href="https://digitalmarketerschicago.com/digital-marketing-consultant/seo-consulting/"><div class="ic"><img src="https://digitalmarketerschicago.com/wp-content/uploads/2025/07/consulting.png" alt=""></div><div><h3>Consulting</h3><p>Have big goals but no idea how to achieve them? We will identify areas for improvement and define your strategy.</p><span class="more">Learn more</span></div></a>
+      <a class="tile" href="https://digitalmarketerschicago.com/aeo-ai-search-visibility-services-chicago/"><div class="ic"><img src="https://digitalmarketerschicago.com/wp-content/uploads/2026/05/ai-1.webp" alt=""></div><div><h3>AI Marketing</h3><p>Stay ahead of the curve. We use AI tools to find and communicate effectively with your target audience.</p><span class="more">Learn more</span></div></a>
+    </div>
+    <div class="cta">
+      <a class="btn btn-red" href="#plan">Book a free consult</a>
+      <span class="or">or call <a href="tel:3126267445">312-626-7445</a></span>
     </div>
   </div>
 </section>

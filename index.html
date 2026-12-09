@@ -812,6 +812,44 @@ body.v2 .reason h3{font-size:17.5px;margin-bottom:4px}
 body.v2 .reason p{font-size:14.5px;line-height:1.45}
 @media (max-width:1100px){body.v2 .trust .wrap{grid-template-columns:1fr}}
 @media (max-width:700px){body.v2 .reason{padding:18px 20px}body.v2 .rating{padding:20px 22px}}
+
+/* why: tabbed showcase */
+body.v2 .why.tabs{background:var(--paper)}
+body.v2 .why.tabs .pledge{background:transparent;color:var(--black);padding:0;border-radius:0;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:end;margin-bottom:34px;overflow:visible}
+body.v2 .why.tabs .pledge::after{display:none}
+body.v2 .why.tabs .pledge h2{color:var(--black)}
+body.v2 .why.tabs .pledge p{color:#3a3a3a;padding:0 0 0 26px;border-left:4px solid var(--red)}
+body.v2 .why.tabs .why-list{display:none}
+.wt{display:grid;grid-template-columns:370px 1fr;gap:20px;align-items:stretch}
+.wt-list{display:grid;gap:10px;align-content:start}
+.wt-tab{display:flex;align-items:center;gap:14px;width:100%;padding:14px 18px;border-radius:16px;background:#fff;border:1px solid var(--line);color:var(--black);font:700 18px/1.2 "Work Sans",sans-serif;text-align:left;cursor:pointer;transition:background .25s,color .25s,border-color .25s,transform .25s}
+.wt-tab:hover{border-color:var(--black)}
+.wt-tab .i{flex:none;width:42px;height:42px;border-radius:50%;background:#FCE9EA;color:var(--red);display:grid;place-items:center;transition:background .25s,color .25s}
+.wt-tab .i svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.wt-tab.on{background:var(--red);border-color:var(--red);color:#fff;transform:translateX(8px)}
+.wt-tab.on .i{background:#fff;color:var(--red)}
+.wt-panel{position:relative;overflow:hidden;background:var(--black);color:#fff;border-radius:26px;padding:48px;min-height:400px;display:flex;flex-direction:column;justify-content:flex-end}
+.wt-panel::after{content:"";position:absolute;right:-80px;top:-100px;width:260px;height:260px;border-radius:50%;border:46px solid var(--red);pointer-events:none}
+.wt-body{position:relative;z-index:1;max-width:560px}
+.wt-body.in{animation:wtIn .45s both}
+@keyframes wtIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.wt-big{width:84px;height:84px;border-radius:50%;background:var(--red);display:grid;place-items:center;margin-bottom:28px}
+.wt-big svg{width:40px;height:40px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.wt-body h3{font-size:clamp(28px,3vw,38px);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-bottom:14px;color:#fff}
+.wt-body p{font-family:"PT Serif",serif;font-size:clamp(18px,1.6vw,21px);line-height:1.6;color:rgba(255,255,255,.85);margin-bottom:26px}
+.wt-body .btn{padding:16px 30px}
+@media (max-width:1000px){
+  body.v2 .why.tabs .pledge{grid-template-columns:1fr;gap:20px}
+  .wt{grid-template-columns:1fr}
+  .wt-list{grid-template-columns:1fr 1fr}
+}
+@media (max-width:700px){
+  .wt-list{grid-template-columns:1fr}
+  .wt-tab.on{transform:none}
+  .wt-panel{padding:30px 24px;min-height:0;border-radius:22px}
+  .wt-big{width:64px;height:64px;margin-bottom:20px}.wt-big svg{width:30px;height:30px}
+}
+@media (prefers-reduced-motion:reduce){.wt-body.in{animation:none}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Digital Marketers Chicago","url":"https://digitalmarketerschicago.com/","logo":"https://digitalmarketerschicago.com/wp-content/uploads/2025/04/header-logo-1.png","telephone":"+1-312-626-7445","email":"info@digitalmarketerschicago.com","foundingDate":"2011","address":{"@type":"PostalAddress","streetAddress":"2835 N Sheffield Avenue, Suite 209","addressLocality":"Chicago","addressRegion":"IL","postalCode":"60657","addressCountry":"US"},"sameAs":["https://www.linkedin.com/in/arthurrouse/","https://www.facebook.com/digitalmarketerschicago","https://www.instagram.com/digitalmarketerschicago","https://youtube.com/channel/UCLxKYpLFgL5vmGdOPd6EXaw"]}
@@ -1248,6 +1286,27 @@ p.forEach(function(el){
   el.addEventListener('focus',function(){on(el)});
   el.addEventListener('click',function(e){if(!el.classList.contains('on')){e.preventDefault();on(el)}});
 });})();
+</script>
+<script>
+(function(){
+var sec=document.querySelector('.why');if(!sec)return;
+var items=[].slice.call(sec.querySelectorAll('.why-list .it'));if(!items.length)return;
+var data=items.map(function(it){return{svg:it.querySelector('.ico').innerHTML,h:it.querySelector('h3').textContent,p:it.querySelector('p').textContent}});
+var wrap=sec.querySelector('.wrap'),box=document.createElement('div');box.className='wt';
+box.innerHTML='<div class="wt-list" role="tablist" aria-label="How we work"></div><div class="wt-panel" role="tabpanel" aria-live="polite"><div class="wt-body"></div></div>';
+var list=box.querySelector('.wt-list'),body=box.querySelector('.wt-body'),cur=0,timer=null;
+data.forEach(function(d,i){var b=document.createElement('button');b.type='button';b.className='wt-tab';b.setAttribute('role','tab');b.innerHTML='<span class="i"><svg viewBox="0 0 24 24">'+d.svg.replace(/^\s*<svg[^>]*>|<\/svg>\s*$/g,'')+'</svg></span><span></span>';b.lastChild.textContent=d.h;
+  b.addEventListener('click',function(){stop();show(i)});
+  b.addEventListener('mouseenter',function(){if(matchMedia('(hover:hover) and (min-width:1001px)').matches){stop();show(i)}});
+  list.appendChild(b)});
+function show(i){cur=i;[].forEach.call(list.children,function(t,n){t.classList.toggle('on',n===i);t.setAttribute('aria-selected',n===i)});
+  var d=data[i];body.classList.remove('in');void body.offsetWidth;
+  body.innerHTML='<div class="wt-big"><svg viewBox="0 0 24 24">'+d.svg.replace(/^\s*<svg[^>]*>|<\/svg>\s*$/g,'')+'</svg></div><h3></h3><p></p><a class="btn btn-red" href="#contact">Book a free consult</a>';
+  body.querySelector('h3').textContent=d.h;body.querySelector('p').textContent=d.p;body.classList.add('in')}
+function stop(){if(timer){clearInterval(timer);timer=null}}
+wrap.appendChild(box);sec.classList.add('tabs');show(0);
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)timer=setInterval(function(){show((cur+1)%data.length)},6000);
+})();
 </script>
 <a class="fab" href="#contact">Free SEO audit</a>
 <script>

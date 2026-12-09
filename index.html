@@ -171,21 +171,35 @@ form.sent .sent-msg{display:block}
 @keyframes scroll{to{transform:translateX(calc(-50% - 10px))}}
 
 /* partner */
-.partner{background:var(--ink);color:#fff;padding:120px 0;overflow:hidden}
-.partner .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
-.partner h2{margin-bottom:26px}
-.partner .body{font-family:"PT Serif",serif;font-size:21px;line-height:1.65;color:rgba(255,255,255,.85);max-width:560px}
-.partner .body + .body{margin-top:16px}
-.incl{margin:36px 0;padding:26px 0;border-top:1px solid rgba(255,255,255,.18);border-bottom:1px solid rgba(255,255,255,.18)}
-.incl h3{font-size:19px;margin-bottom:14px;letter-spacing:-.01em}
-.incl ul{list-style:none;display:grid;gap:10px}
-.incl li{padding-left:28px;position:relative;font-size:17.5px;color:rgba(255,255,255,.88);line-height:1.5}
-.incl li::before{content:"";position:absolute;left:0;top:.5em;width:14px;height:8px;border-left:3px solid var(--red);border-bottom:3px solid var(--red);transform:rotate(-45deg)}
-.shot{position:relative;margin-right:-120px}
-.shot img{width:100%;border-radius:10px 0 0 10px;box-shadow:0 40px 80px -30px rgba(0,0,0,.8)}
-.shot .tag{position:absolute;left:-30px;bottom:40px;background:var(--red);padding:18px 24px;border-radius:6px}
-.shot .tag b{display:block;font-size:42px;font-weight:900;line-height:1;letter-spacing:-.03em}
-.shot .tag span{font-size:15px}
+.partner{background:var(--paper);color:var(--black);padding:120px 0 110px}
+.partner .ptop{display:grid;grid-template-columns:1.05fr .95fr;gap:70px;align-items:end;margin-bottom:46px}
+.partner h2{margin:0}
+.partner .body{font-family:"PT Serif",serif;font-size:21px;line-height:1.65;color:#3a3a3a;max-width:560px}
+.partner .body + .body{margin-top:14px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px}
+.tools a{display:inline-flex;align-items:center;gap:10px;padding:10px 20px 10px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:700;font-size:16.5px;transition:background .2s,color .2s,border-color .2s}
+.tools a img{width:30px;height:30px;object-fit:contain}
+.tools a:hover{background:var(--black);color:#fff;border-color:var(--black)}
+.tools a:hover img{background:#fff;border-radius:6px;padding:2px}
+.pshot{position:relative;background:var(--stone);border-radius:14px;padding:46px 46px 0;overflow:hidden;margin-bottom:26px}
+.pshot::before{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;background:var(--red)}
+.pshot .frame{position:relative;background:#fff;border-radius:10px 10px 0 0;box-shadow:0 30px 70px -30px rgba(0,0,0,.45);overflow:hidden;max-width:1000px;margin:0 auto}
+.pshot .dots{display:flex;gap:7px;padding:13px 16px;background:#f3f3f1;border-bottom:1px solid var(--line)}
+.pshot .dots i{width:11px;height:11px;border-radius:50%;background:#d4d4d0}
+.pshot .dots i:first-child{background:var(--red)}
+.pshot img{display:block;width:100%}
+.pshot .tag{position:absolute;left:46px;bottom:46px;background:var(--black);color:#fff;padding:22px 28px;border-radius:8px;max-width:250px;box-shadow:0 20px 40px -15px rgba(0,0,0,.5)}
+.pshot .tag b{display:block;font-family:"PT Serif",serif;font-size:60px;font-weight:400;line-height:1;letter-spacing:-.03em;color:#fff}
+.pshot .tag span{display:block;margin-top:8px;font-size:16px;color:rgba(255,255,255,.8);line-height:1.4}
+.incl{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--black)}
+.incl > div{padding:28px 26px 26px 0;border-right:1px solid var(--line)}
+.incl > div + div{padding-left:26px}
+.incl > div:last-child{border-right:0}
+.incl .ck{width:34px;height:34px;border-radius:50%;background:var(--red);display:grid;place-items:center;margin-bottom:16px}
+.incl .ck svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.incl p{font-size:18px;line-height:1.5;font-weight:600;letter-spacing:-.01em}
+.partner .pcta{display:flex;align-items:center;gap:22px;margin-top:34px;flex-wrap:wrap}
+.partner .pcta span{color:var(--grey);font-size:17.5px}
 
 /* stats */
 .stats{background:var(--red);color:#fff;padding:110px 0 100px}
@@ -380,6 +394,8 @@ footer ul a:hover{color:#fff;padding-left:6px}
 @media (max-width:700px){.trust{padding:80px 0}.reason{grid-template-columns:60px 1fr;gap:18px;padding:26px 0}.reason .ic{width:60px;height:60px}.reason .ic svg{width:28px;height:28px}.reason:hover{padding-left:0}}
 @media (max-width:1000px){.bento{grid-template-columns:1fr 1fr}.tile.feature{grid-column:1/-1;grid-row:auto}.tile.feature .ic{margin-bottom:40px}}
 @media (max-width:700px){.bento{grid-template-columns:1fr}.tile{min-height:0}.tile h3{margin-top:30px}}
+@media (max-width:1000px){.partner .ptop{grid-template-columns:1fr;gap:26px}.incl{grid-template-columns:1fr 1fr}.incl > div:nth-child(2){border-right:0}.incl > div:nth-child(3){padding-left:0;border-top:1px solid var(--line)}.incl > div:nth-child(4){border-top:1px solid var(--line)}.pshot{padding:26px 22px 0}.pshot .tag{position:relative;left:0;bottom:0;margin:-30px 0 22px;max-width:none}}
+@media (max-width:700px){.partner{padding:80px 0}.incl{grid-template-columns:1fr}.incl > div,.incl > div + div{padding:22px 0;border-right:0;border-top:1px solid var(--line)}.pshot .tag b{font-size:46px}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Digital Marketers Chicago","url":"https://digitalmarketerschicago.com/","logo":"https://digitalmarketerschicago.com/wp-content/uploads/2025/04/header-logo-1.png","telephone":"+1-312-626-7445","email":"info@digitalmarketerschicago.com","foundingDate":"2011","address":{"@type":"PostalAddress","streetAddress":"2835 N Sheffield Avenue, Suite 209","addressLocality":"Chicago","addressRegion":"IL","postalCode":"60657","addressCountry":"US"},"sameAs":["https://www.linkedin.com/in/arthurrouse/","https://www.facebook.com/digitalmarketerschicago","https://www.instagram.com/digitalmarketerschicago","https://youtube.com/channel/UCLxKYpLFgL5vmGdOPd6EXaw"]}
@@ -549,25 +565,21 @@ footer ul a:hover{color:#fff;padding-left:6px}
 
 <section class="partner">
   <div class="wrap">
-    <div>
+    <div class="ptop">
       <h2 class="display">One partner, many tools</h2>
-      <p class="body">The best way to attract more customers today is with professional digital marketing and SEO/AEO strategies. There are many strategies we use to help you grow.</p>
-      <p class="body">We are a full-service web design and digital marketing agency specializing in SEO, AEO, Web Development, Paid Ads, and AI Marketing.</p>
-      <div class="incl">
-        <h3>Every engagement includes</h3>
-        <ul>
-          <li>A written monthly report with Search Console and GA4 data</li>
-          <li>Direct access to Arthur or your account lead by phone and email</li>
-          <li>Technical SEO and on-page optimization</li>
-          <li>Content production or briefs, plus a monthly strategy call</li>
-        </ul>
+      <div>
+        <p class="body">The best way to attract more customers today is with professional digital marketing and SEO/AEO strategies. There are many strategies we use to help you grow.</p>
+        <p class="body">We are a full-service web design and digital marketing agency specializing in SEO, AEO, Web Development, Paid Ads, and AI Marketing.</p>
       </div>
-      <a class="btn btn-red" href="#plan">Schedule a call</a>
     </div>
-    <div class="shot">
-      <img src="https://digitalmarketerschicago.com/wp-content/uploads/2026/09/graph.webp" alt="Analytics overview dashboard">
+    <div class="tools"><a href="#services"><img src="https://digitalmarketerschicago.com/wp-content/uploads/2025/04/seo.png" alt="">SEO / AEO</a><a href="#services"><img src="https://digitalmarketerschicago.com/wp-content/uploads/2025/05/web.png" alt="">Web Development</a><a href="#services"><img src="https://digitalmarketerschicago.com/wp-content/uploads/2025/07/paid-ad.png" alt="">Paid Ads</a><a href="#services"><img src="https://digitalmarketerschicago.com/wp-content/uploads/2025/07/consulting.png" alt="">Consulting</a><a href="#services"><img src="https://digitalmarketerschicago.com/wp-content/uploads/2026/05/ai-1.webp" alt="">AI Marketing</a></div>
+    <div class="pshot">
+      <div class="frame"><div class="dots"><i></i><i></i><i></i></div><img src="https://digitalmarketerschicago.com/wp-content/uploads/2026/09/graph.webp" alt="Analytics overview dashboard"></div>
       <div class="tag"><b>116%</b><span>average organic traffic lift in 6 months</span></div>
     </div>
+    <h3 style="font-size:24px;font-weight:800;letter-spacing:-.02em;margin:46px 0 18px">Every engagement includes</h3>
+    <div class="incl"><div><span class="ck"><svg viewBox="0 0 24 24"><polyline points="5,12.5 10,17.5 19,7"/></svg></span><p>A written monthly report with Search Console and GA4 data</p></div><div><span class="ck"><svg viewBox="0 0 24 24"><polyline points="5,12.5 10,17.5 19,7"/></svg></span><p>Direct access to Arthur or your account lead by phone and email</p></div><div><span class="ck"><svg viewBox="0 0 24 24"><polyline points="5,12.5 10,17.5 19,7"/></svg></span><p>Technical SEO and on-page optimization</p></div><div><span class="ck"><svg viewBox="0 0 24 24"><polyline points="5,12.5 10,17.5 19,7"/></svg></span><p>Content production or briefs, plus a monthly strategy call</p></div></div>
+    <div class="pcta"><a class="btn btn-red" href="#plan">Schedule a call</a><span>Talk to Arthur or your account lead, no obligation.</span></div>
   </div>
 </section>
 

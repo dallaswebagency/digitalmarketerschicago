@@ -568,6 +568,25 @@ footer ul a:hover{color:#fff;padding-left:6px}
   .pop .pclose{background:rgba(255,255,255,.18);color:#fff}
 }
 @media (prefers-reduced-motion:reduce){.pop,.pop .pbox{transition:none}}
+
+/* hero audit form */
+.hcard{position:relative;background:#fff;color:var(--ink);border-radius:22px;padding:30px 30px 24px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7);max-width:440px;width:100%;justify-self:end}
+.hcard::before{content:"";position:absolute;right:-34px;top:-34px;width:96px;height:96px;border-radius:50%;border:20px solid var(--red);z-index:-1}
+.hcard h2{font-size:25px;font-weight:800;letter-spacing:-.025em;line-height:1.12;margin-bottom:8px}
+.hcard .hc-sub{font-size:16px;color:var(--grey);line-height:1.5;margin-bottom:18px}
+.hcard .hc-f{margin-bottom:12px}
+.hcard label{display:block;font-size:14px;font-weight:700;margin-bottom:5px}
+.hcard input{width:100%;height:50px;border:2px solid var(--line);border-radius:10px;padding:0 14px;font:500 16.5px "Work Sans",sans-serif;background:var(--paper);color:var(--ink);transition:border-color .2s,background .2s}
+.hcard input:focus{outline:0;border-color:var(--red);background:#fff}
+.hcard .btn{width:100%;padding:17px;font-size:17px;margin-top:4px}
+.hcard .hc-fine{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:12px;font-size:13.5px;color:#777;text-align:center}
+.hcard .hc-fine a{color:var(--ink);font-weight:800;font-size:15.5px}
+.hcard .hc-sent{display:none;padding:34px 6px;text-align:center}
+.hcard .hc-sent h3{font-size:24px;font-weight:800;margin-bottom:8px}
+.hcard .hc-sent p{color:var(--grey);font-size:16.5px}
+.hcard.sent .hc-body{display:none}.hcard.sent .hc-sent{display:block}
+@media (max-width:1100px){.hcard{justify-self:start;max-width:520px}}
+@media (max-width:700px){.hcard{padding:24px 20px 20px}.hcard::before{display:none}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Digital Marketers Chicago","url":"https://digitalmarketerschicago.com/","logo":"https://digitalmarketerschicago.com/wp-content/uploads/2025/04/header-logo-1.png","telephone":"+1-312-626-7445","email":"info@digitalmarketerschicago.com","foundingDate":"2011","address":{"@type":"PostalAddress","streetAddress":"2835 N Sheffield Avenue, Suite 209","addressLocality":"Chicago","addressRegion":"IL","postalCode":"60657","addressCountry":"US"},"sameAs":["https://www.linkedin.com/in/arthurrouse/","https://www.facebook.com/digitalmarketerschicago","https://www.instagram.com/digitalmarketerschicago","https://youtube.com/channel/UCLxKYpLFgL5vmGdOPd6EXaw"]}
@@ -649,18 +668,17 @@ window.__fixImg=fix;
         <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span>5.0 on Google, over 35 reviews</span>
       </a>
     </div>
-    <div class="hstack" aria-label="Client review">
-      <span class="pill p1"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="21" y2="21"/><polyline points="7.5,12 10,9.5 12,11 14,8.5"/></svg></i>SEO / AEO</span>
-      <span class="pill p2"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg></i>AI Marketing</span>
-      <span class="pill p3"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="18" x2="12" y2="21"/></svg></i>Web Development</span>
-      <span class="pill p4"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M13.5 9.2c-.3-.7-1-1-1.8-1-1.1 0-1.8.6-1.8 1.4 0 2 3.6.9 3.6 2.9 0 .8-.8 1.5-1.9 1.5-.9 0-1.6-.4-1.9-1M11.8 7v1.2M11.8 13.8V15"/><polyline points="14,17 15,21 17,19"/></svg></i>Paid Ads</span>
-      <div class="rcard back2"></div><div class="rcard back1"></div>
-      <div class="rcard front">
-        <div class="rs">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <p class="rq">&ldquo;He is the ultimate professional.&rdquo;</p>
-        <div class="rwho"><span class="av">KH</span><div><b>Kory Helfman</b><small>Google review</small></div></div>
+    <form class="hcard" onsubmit="return hcardSend(this)">
+      <div class="hc-body">
+        <h2>Free audit for your business</h2>
+        <p class="hc-sub">Tell us about your site and we will let you know what is best for your business.</p>
+        <div class="hc-f"><label for="hc-w">Your website</label><input id="hc-w" name="website" placeholder="yourcompany.com" autocomplete="url"></div>
+        <div class="hc-f"><label for="hc-e">Your email</label><input id="hc-e" name="email" type="email" placeholder="jane@yourcompany.com" required autocomplete="email"></div>
+        <button class="btn btn-red" type="submit">Get my free audit</button>
+        <div class="hc-fine"><span>No obligation. We never share your information.</span><a href="tel:3126267445">Or call 312-626-7445</a></div>
       </div>
-    </div>
+      <div class="hc-sent"><h3>Thanks, you're all set.</h3><p>We'll review your site and be in touch. Want to talk sooner? Call <a href="tel:3126267445"><b>312-626-7445</b></a>.</p></div>
+    </form>
   </div>
 </section>
 
@@ -982,5 +1000,6 @@ document.addEventListener('mouseout',function(e){if(!e.relatedTarget&&e.clientY<
 document.querySelectorAll('#contact input').forEach(function(i){i.addEventListener('focus',function(){mark()})});
 })();
 </script>
+<script>function hcardSend(f){f.classList.add("sent");return false}</script>
 </body>
 </html>

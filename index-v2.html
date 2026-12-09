@@ -566,6 +566,45 @@ footer ul a:hover{color:#fff;padding-left:6px}
   .cstrip{padding:30px 0}.cstrip .acts .btn{flex:1 1 100%}
   .fab{display:none}
 }
+
+/* popup */
+.pop{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px;background:rgba(5,5,5,.72);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.pop.on{opacity:1;visibility:visible}
+.pop .pbox{position:relative;width:min(880px,100%);max-height:calc(100vh - 40px);overflow:auto;display:grid;grid-template-columns:.9fr 1.1fr;background:#fff;border-radius:26px;box-shadow:0 50px 100px -30px rgba(0,0,0,.8);transform:translateY(18px) scale(.98);transition:transform .3s}
+.pop.on .pbox{transform:none}
+.pop .pl{background:var(--black);color:#fff;padding:44px 36px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.pop .pl::after{content:"";position:absolute;left:-60px;bottom:-80px;width:190px;height:190px;border-radius:50%;border:34px solid var(--red);pointer-events:none}
+.pop .pl h2{font-size:clamp(26px,3vw,34px);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-bottom:14px;color:#fff}
+.pop .pl h2 span{color:var(--red)}
+.pop .pl p{color:rgba(255,255,255,.78);font-size:17px;margin-bottom:20px}
+.pop .pl ul{list-style:none;display:grid;gap:10px;font-size:16px;position:relative;z-index:1}
+.pop .pl li{display:flex;gap:10px;align-items:flex-start}
+.pop .pl li::before{content:"";flex:none;width:20px;height:20px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") center/12px no-repeat;margin-top:2px}
+.pop .pr{padding:44px 40px}
+.pop .pr h3{font-size:24px;font-weight:800;letter-spacing:-.02em;margin-bottom:6px;color:var(--black)}
+.pop .pr .pin{color:#555;font-size:16px;margin-bottom:20px}
+.pop .pf{display:grid;gap:12px}
+.pop .pf label{font-weight:700;font-size:14.5px;display:block;margin-bottom:5px;color:var(--black)}
+.pop .pf input{width:100%;font:inherit;font-size:16.5px;padding:14px 16px;border:1.5px solid #d8d8d4;border-radius:12px;background:#fff;color:var(--black)}
+.pop .pf input:focus{outline:0;border-color:var(--red);box-shadow:0 0 0 3px rgba(219,13,21,.15)}
+.pop .pf .btn{width:100%;margin-top:4px}
+.pop .pcall{margin-top:16px;font-size:15.5px;color:#555;text-align:center}
+.pop .pcall a{color:var(--black);font-weight:800}
+.pop .pfine{margin-top:6px;font-size:13.5px;color:#777;text-align:center}
+.pop .pclose{position:absolute;top:14px;right:14px;z-index:3;width:40px;height:40px;border-radius:50%;border:0;background:rgba(10,10,10,.08);color:var(--black);cursor:pointer;display:grid;place-items:center;transition:background .2s}
+.pop .pclose:hover{background:var(--red);color:#fff}
+.pop .pclose svg{width:18px;height:18px}
+.pop .pthanks{display:none;padding:60px 40px;text-align:center;grid-column:1/-1}
+.pop.done .pl,.pop.done .pr{display:none}.pop.done .pthanks{display:block}.pop.done .pbox{width:min(520px,100%);grid-template-columns:1fr}
+.pop .pthanks h3{font-size:28px;font-weight:800;margin-bottom:10px}.pop .pthanks p{color:#555;font-size:17px}
+@media (max-width:760px){
+  .pop{align-items:end;padding:0}
+  .pop .pbox{grid-template-columns:1fr;border-radius:24px 24px 0 0;max-height:92vh}
+  .pop .pl{padding:28px 24px 22px}.pop .pl ul,.pop .pl::after{display:none}.pop .pl p{margin-bottom:0;font-size:16px}
+  .pop .pr{padding:24px}
+  .pop .pclose{background:rgba(255,255,255,.18);color:#fff}
+}
+@media (prefers-reduced-motion:reduce){.pop,.pop .pbox{transition:none}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Digital Marketers Chicago","url":"https://digitalmarketerschicago.com/","logo":"https://digitalmarketerschicago.com/wp-content/uploads/2025/04/header-logo-1.png","telephone":"+1-312-626-7445","email":"info@digitalmarketerschicago.com","foundingDate":"2011","address":{"@type":"PostalAddress","streetAddress":"2835 N Sheffield Avenue, Suite 209","addressLocality":"Chicago","addressRegion":"IL","postalCode":"60657","addressCountry":"US"},"sameAs":["https://www.linkedin.com/in/arthurrouse/","https://www.facebook.com/digitalmarketerschicago","https://www.instagram.com/digitalmarketerschicago","https://youtube.com/channel/UCLxKYpLFgL5vmGdOPd6EXaw"]}
@@ -942,6 +981,47 @@ const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
 document.querySelectorAll('.count').forEach(el=>co.observe(el));
 document.getElementById('yr').textContent=new Date().getFullYear();
 function logoFallback(i){if(i.src.indexOf('digitalmarketerschicago.com')<0){i.src='https://digitalmarketerschicago.com/wp-content/uploads/2025/04/header-logo-1.png';return}var w=document.createElement('span');w.className='wm';w.innerHTML='<i>DM</i><span>DIGITAL<br>MARKETERS<br>CHICAGO</span>';i.replaceWith(w)}
+</script>
+<div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="pop-t" aria-hidden="true">
+  <div class="pbox">
+    <button class="pclose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="pl">
+      <h2 id="pop-t">Get a free SEO audit <span>before you go</span></h2>
+      <p>See where your site stands on Google and what to fix first.</p>
+      <ul><li>Month-to-month, cancel anytime</li><li>30-day satisfaction guarantee</li><li>Rated 4.9 / 5 by Chicago businesses</li></ul>
+    </div>
+    <div class="pr">
+      <h3>Where should we send it?</h3>
+      <p class="pin">It only takes a minute.</p>
+      <form class="pf" onsubmit="return popSend(this)">
+        <div><label for="pn">Your name</label><input id="pn" name="name" placeholder="Jane Smith" required autocomplete="name"></div>
+        <div><label for="pe">Your email</label><input id="pe" name="email" type="email" placeholder="jane@yourcompany.com" required autocomplete="email"></div>
+        <div><label for="pw">Your website</label><input id="pw" name="website" placeholder="yourcompany.com" autocomplete="url"></div>
+        <button class="btn btn-red" type="submit">Send my free audit</button>
+      </form>
+      <div class="pfine">We never share your information.</div>
+      <div class="pcall">Prefer to talk? Call <a href="tel:3126267445">312-626-7445</a></div>
+    </div>
+    <div class="pthanks"><h3>Thanks, you're all set.</h3><p>We'll be in touch about your free audit. Want to talk sooner? Call <a href="tel:3126267445"><b>312-626-7445</b></a>.</p></div>
+  </div>
+</div>
+<script>
+(function(){
+var p=document.getElementById('pop');if(!p)return;var shown=false,last=null;
+function seen(){try{return sessionStorage.getItem('dmcPop')}catch(e){return null}}
+function mark(){try{sessionStorage.setItem('dmcPop','1')}catch(e){}}
+function open(){if(shown||seen())return;shown=true;mark();last=document.activeElement;p.classList.add('on');p.setAttribute('aria-hidden','false');setTimeout(function(){var i=p.querySelector('input');i&&i.focus()},250)}
+function close(){p.classList.remove('on');p.setAttribute('aria-hidden','true');last&&last.focus&&last.focus()}
+p.querySelector('.pclose').addEventListener('click',close);
+p.addEventListener('click',function(e){if(e.target===p)close()});
+addEventListener('keydown',function(e){if(e.key==='Escape'&&p.classList.contains('on'))close()});
+window.popSend=function(f){p.classList.add('done');mark();return false};
+// triggers: 12s on page, or mouse leaving the top of the window (desktop)
+setTimeout(open,12000);
+document.addEventListener('mouseout',function(e){if(!e.relatedTarget&&e.clientY<=0&&scrollY>400)open()});
+// never interrupt someone already in the contact form
+document.querySelectorAll('#contact input').forEach(function(i){i.addEventListener('focus',function(){mark()})});
+})();
 </script>
 <a class="fab" href="#contact">Free SEO audit</a>
 <script>
